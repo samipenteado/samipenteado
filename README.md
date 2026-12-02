@@ -16,6 +16,14 @@ Head of Marketing & Growth at GGPoker Brazil · Head of Marketing, Growth & Prod
 
 ---
 
+## Prompt engineering
+
+Six production prompts, documented with the prompt as it runs, the output contract and the design decisions, across Claude, GPT, Gemini and Llama. **[See the prompt portfolio](prompts/README.md)**
+
+Techniques used: structured outputs with JSON Schema, closed label sets, grounding and anti-hallucination rules, bilingual few-shot examples, model fallback, temperature by task, and human approval gates.
+
+---
+
 ## AI projects
 
 | # | Project | What it shows | Status |
@@ -214,7 +222,8 @@ Go-to-market for the Pick app launch up to the **first 1,000 users**, with SEO a
 
 ## Toolbox
 
-**AI:** Claude, Claude Code, GPT, Gemini, Qwen, OpenRouter, Ollama, Codex, MCP · prompt design for scoring, classification and structured generation
+**AI:** Claude, Claude Code, GPT, Gemini, Llama, Qwen, OpenRouter, Ollama, Codex, MCP
+**Prompt engineering:** structured outputs and JSON Schema, classification with closed labels, grounding and anti-hallucination rules, few-shot, model fallback, n8n AI Agents and output parsers
 **Automation & build:** n8n (self-hosted), Make, Zapier, webhooks, API integrations, Supabase, Bubble.io, Cloudflare Workers and D1, Pages CMS
 **Data & product:** GA4, Hotjar, Tableau, Notion, Jira, A/B testing, SQL (basic), Python (basic)
 **Growth & CRM:** Meta Ads, Google Ads, LinkedIn Ads, SEO, ASO, HubSpot, Salesforce, GoHighLevel, RD Station, Pipedrive
