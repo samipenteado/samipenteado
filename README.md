@@ -28,7 +28,7 @@ Head of Marketing & Growth at GGPoker Brazil · Head of Marketing, Growth & Prod
 | 6 | [AI brand kit pipeline for local businesses](#6-ai-brand-kit-pipeline-for-local-businesses) | Generation on top of a JSON component catalog | Built |
 | 7 | [AI in marketing operations at GGPoker](#7-ai-in-marketing-operations-at-ggpoker) | AI in production inside a 15-person marketing team | Used in production |
 | 8 | [Websites built with Claude Code](#8-websites-built-with-claude-code) | Production sites shipped with an AI coding agent | Live |
-| 9 | [Telegram bots and operational automations](#9-telegram-bots-and-operational-automations) | Bots with buttons, monitoring, alerts | Running |
+| 9 | [Telegram bots and operational automations](#9-telegram-bots-and-operational-automations) | Open Finance bank sync, bots with buttons, monitoring, alerts | Running |
 
 ---
 
@@ -152,11 +152,12 @@ I build and ship production websites using Claude Code as my coding agent, from 
 
 ## 9. Telegram bots and operational automations
 
+- **Personal finance bot on Open Finance:** a Cloudflare Worker syncs my bank accounts and transactions twice a day through the Pluggy Open Finance API into a Cloudflare D1 database. It reconciles purchases I logged on the spot with what the bank sends, and the Telegram bot only asks "what is this?" about transactions I haven't explained yet. A Telegram Mini App shows the dashboard, protected by Telegram's signed login, and every error is logged. No keys live in the code.
 - **Flight price alerts:** a Telegram bot with buttons to add, list, remove and check flight searches. A monitor runs every 6 hours, checks prices through the Travelpayouts/Aviasales API and alerts me to the reference price, drops of 3% or more and prices below my ceiling. A web form with a calendar also registers new searches.
 - **Corporate events radar:** delivers a weekly list of free corporate events in São Paulo to Telegram and as a responsive HTML email.
 - **Failure alerts:** every workflow reports errors to Telegram with the failing step and the likely cause.
 
-**Stack:** n8n · Telegram · Travelpayouts API · Gmail
+**Stack:** n8n · Cloudflare Workers · Cloudflare D1 · Pluggy (Open Finance) · Telegram Bot API and Mini Apps · Travelpayouts API · Gmail
 
 ---
 
@@ -200,7 +201,7 @@ Go-to-market for the Pick app launch up to the **first 1,000 users**, with SEO a
 ## Toolbox
 
 **AI:** Claude, Claude Code, GPT, Gemini, Qwen, OpenRouter, Ollama, Codex, MCP · prompt design for scoring, classification and structured generation
-**Automation & build:** n8n (self-hosted), Make, Zapier, webhooks, API integrations, Supabase, Bubble.io, Cloudflare, Pages CMS
+**Automation & build:** n8n (self-hosted), Make, Zapier, webhooks, API integrations, Supabase, Bubble.io, Cloudflare Workers and D1, Pages CMS
 **Data & product:** GA4, Hotjar, Tableau, Notion, Jira, A/B testing, SQL (basic), Python (basic)
 **Growth & CRM:** Meta Ads, Google Ads, LinkedIn Ads, SEO, ASO, HubSpot, Salesforce, GoHighLevel, RD Station, Pipedrive
 
