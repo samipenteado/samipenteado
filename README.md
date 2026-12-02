@@ -20,13 +20,15 @@ Head of Marketing & Growth at GGPoker Brazil · Head of Marketing, Growth & Prod
 
 | # | Project | What it shows | Status |
 |---|---|---|---|
-| 1 | [Growth Agent OS](#1-growth-agent-os) | AI agents for local businesses, product prioritization, end-to-end build | First module built |
-| 2 | [AI job-matching system with a human feedback loop](#2-ai-job-matching-system-with-a-human-feedback-loop) | LLM scoring, learning from human overrides | MVP 1 running |
-| 3 | [AI content automation pipeline](#3-ai-content-automation-pipeline) | Source curation, relevance scoring, script drafting | In progress |
-| 4 | [ATS resume generator bot](#4-ats-resume-generator-bot) | LLM document generation delivered through Telegram | Built |
-| 5 | [AI brand kit pipeline for local businesses](#5-ai-brand-kit-pipeline-for-local-businesses) | Generation on top of a JSON component catalog | Built |
-| 6 | [Automated blog generation](#6-automated-blog-generation) | Content product, SEO drafts | Built |
+| 1 | [Growth Agent OS](#1-growth-agent-os) | AI agents for local businesses, product prioritization, end-to-end build | First modules running |
+| 2 | [Lead Leak Audit and AI prospecting](#2-lead-leak-audit-and-ai-prospecting) | AI-written audits, automated outbound with a human preview | Running |
+| 3 | [AI job-matching system with a human feedback loop](#3-ai-job-matching-system-with-a-human-feedback-loop) | LLM scoring, Telegram decision center, learning from human overrides | Running |
+| 4 | [AI editorial pipeline with Telegram approvals](#4-ai-editorial-pipeline-with-telegram-approvals) | Source curation, AI topic selection, human approval gates | In progress |
+| 5 | [ATS resume generator bot](#5-ats-resume-generator-bot) | LLM document generation delivered through Telegram | Running |
+| 6 | [AI brand kit pipeline for local businesses](#6-ai-brand-kit-pipeline-for-local-businesses) | Generation on top of a JSON component catalog | Built |
 | 7 | [AI in marketing operations at GGPoker](#7-ai-in-marketing-operations-at-ggpoker) | AI in production inside a 15-person marketing team | Used in production |
+| 8 | [Websites built with Claude Code](#8-websites-built-with-claude-code) | Production sites shipped with an AI coding agent | Live |
+| 9 | [Telegram bots and operational automations](#9-telegram-bots-and-operational-automations) | Bots with buttons, monitoring, alerts | Running |
 
 ---
 
@@ -43,66 +45,81 @@ Head of Marketing & Growth at GGPoker Brazil · Head of Marketing, Growth & Prod
 - A Supabase database with row-level security (RLS)
 - Separate dashboards for the client view and for operations
 
+**Modules running as n8n APIs:**
+- **GBP Builder:** generates the Google Business Profile kit and saves it to Supabase through a secure RPC
+- **Blog Automation:** stores briefing, sources and curation, and generates a structured SEO draft
+- **Dashboard Snapshot:** returns real data on clients, setups, posts and events to the dashboard
+
 **Stack:** n8n (self-hosted) · LLMs · Supabase · webhooks
 
 ---
 
-## 2. AI job-matching system with a human feedback loop
+## 2. Lead Leak Audit and AI prospecting
 
-**Status:** MVP 1, built and running on self-hosted n8n
+**Lead Leak Audit.** A free audit offered on [growth-sa.com](https://www.growth-sa.com). When a business requests it, an n8n workflow checks its Google profile, its competitors and its website, writes the report with Gemini, saves it to Supabase and emails it to the client.
+
+**Automated prospecting on top of the audit.**
+- Every Monday, finds new pool service companies in three Florida cities through the Google Places API and adds them to a queue.
+- Every business day, finds the contact email and the ad pixels on each company's website, runs the Lead Leak Audit and writes a personalized email.
+- Runs in preview mode: emails go to me first, so nothing reaches a prospect without review.
+
+A second flow for B2B prospecting in Brazil finds decision makers in Apollo, writes a personalized email with AI, sends within a daily limit, logs to the CRM and sends a single follow-up that stops if the person replies.
+
+**Stack:** n8n · Gemini · OpenRouter · Google Places API · Apollo · Supabase · Gmail
+
+---
+
+## 3. AI job-matching system with a human feedback loop
+
+**Status:** running on self-hosted n8n, with more than 20 workflows
 
 **Problem.** Job search is a high-volume, low-signal funnel. Reading every posting manually doesn't scale, and keyword filters miss context.
 
 **What I built.**
-- **Discovery:** collects job postings automatically (LinkedIn guest jobs API).
-- **Scoring:** an LLM (via OpenRouter) scores each posting's fit against a structured profile.
-- **Classification and alerts:** results are stored in Google Sheets and pushed to Telegram.
+- **Discovery:** collects postings from LinkedIn and job boards such as We Work Remotely, Remotive, Hiring Cafe, Arbeitnow, NoDesk, Jobicy, The Muse and Working Nomads, with deduplication.
+- **Classification and scoring:** classifies each posting by application type and language, and an LLM (via OpenRouter) scores fit against a structured profile.
+- **Telegram decision center:** daily cards with real buttons to approve, reject or see details, which update the sheet and feed the application queue.
+- **Status tracking:** a daily Gmail sweep reads replies from companies and updates each application's status; ambiguous cases arrive on Telegram as a card for me to decide.
 - **Learning loop:** when I override a rejected job, I add a justification. The system turns it into a general fit rule, so the next scoring round gets better.
+- **Reliability:** a dedicated workflow alerts me on Telegram whenever any other workflow fails, with the error and the likely cause.
 
 **Product decisions.**
 - Human in the loop on purpose: every disagreement becomes material for the rules.
 - Sheets and Telegram instead of a custom UI, so the MVP ran with zero front-end work.
 
-**Stack:** n8n · OpenRouter · Google Sheets · Telegram · webhooks
+**Stack:** n8n · OpenRouter · Google Sheets · Gmail · Telegram · webhooks
 
 ---
 
-## 3. AI content automation pipeline
+## 4. AI editorial pipeline with Telegram approvals
 
 **Status:** in progress, built for my own content on AI, marketing and startups
 
 **What it does.**
-- Collects sources automatically with n8n
-- Uses Claude to score each item's relevance and organize a content backlog
-- Drafts hooks and scripts for the selected topics
+- Scans approved RSS sources and uses AI to select 3 strong topic suggestions
+- Sends the options to Telegram for my approval
+- After a topic is approved, generates a review draft and a structured editorial brief, and accepts improvement requests
+- Marks a piece as final only after an explicit approval command
 
-**Design decision.** Nothing is published without human review. The AI does the research and the first draft; the voice and the final call stay with me.
+**Design decision.** Nothing is published automatically. The AI does the research and the first draft; the voice and the final call stay with me.
 
-**Stack:** n8n · Claude · Google Sheets
-
----
-
-## 4. ATS resume generator bot
-
-**What it does.** A Telegram bot that generates personalized, ATS-optimized resumes.
-
-**Stack:** Telegram · OpenRouter · PDFShift · n8n
+**Stack:** n8n · LLMs · RSS · Telegram
 
 ---
 
-## 5. AI brand kit pipeline for local businesses
+## 5. ATS resume generator bot
+
+**What it does.** A Telegram bot that receives a job posting, as text or a link, and returns a PDF of my resume optimized for that posting's ATS.
+
+**Stack:** Telegram · OpenRouter (Qwen) · PDFShift · n8n
+
+---
+
+## 6. AI brand kit pipeline for local businesses
 
 **What it does.** Generates a logo, a one-page website and a digital business card for a local business through an AI pipeline built on a component catalog defined in JSON. A companion brandbook wizard uses a versioned JSON schema and n8n automation.
 
 **Stack:** n8n · LLMs · JSON schemas
-
----
-
-## 6. Automated blog generation
-
-**What it does.** An automated blog generation product with source curation and SEO-oriented drafts, in the style of tools like Automarticles.
-
-**Stack:** n8n · LLMs
 
 ---
 
@@ -118,6 +135,28 @@ Head of Marketing & Growth at GGPoker Brazil · Head of Marketing, Growth & Prod
 - Replaced one-off CRM campaigns with automated flows.
 
 **Results.** Automated CRM removed the need for a new hire, and AI in copy and design avoided further hires during my tenure.
+
+---
+
+## 8. Websites built with Claude Code
+
+I build and ship production websites using Claude Code as my coding agent, from structure and copy to SEO, forms and deployment.
+
+- **[growth-sa.com](https://www.growth-sa.com):** my consultancy's site in three languages (English, Brazilian Portuguese and European Portuguese), connected to the Lead Leak Audit workflow.
+- **[lgkservicellc.com](https://lgkservicellc.com):** site for a pool service company in Florida, with service plans, service area, FAQ, a quote request form and a promotion banner the owner can edit himself through Pages CMS, hosted on Cloudflare.
+- **Therapy landing page (in progress):** focused on booking the first session, with SEO built for AI search.
+
+**Stack:** Claude Code · GitHub · Cloudflare · Pages CMS
+
+---
+
+## 9. Telegram bots and operational automations
+
+- **Flight price alerts:** a Telegram bot with buttons to add, list, remove and check flight searches. A monitor runs every 6 hours, checks prices through the Travelpayouts/Aviasales API and alerts me to the reference price, drops of 3% or more and prices below my ceiling. A web form with a calendar also registers new searches.
+- **Corporate events radar:** delivers a weekly list of free corporate events in São Paulo to Telegram and as a responsive HTML email.
+- **Failure alerts:** every workflow reports errors to Telegram with the failing step and the likely cause.
+
+**Stack:** n8n · Telegram · Travelpayouts API · Gmail
 
 ---
 
@@ -160,8 +199,8 @@ Go-to-market for the Pick app launch up to the **first 1,000 users**, with SEO a
 
 ## Toolbox
 
-**AI:** Claude, GPT, OpenRouter, Ollama, Codex, MCP · prompt design for scoring, classification and structured generation
-**Automation & build:** n8n (self-hosted), Make, Zapier, webhooks, API integrations, Supabase, Bubble.io
+**AI:** Claude, Claude Code, GPT, Gemini, Qwen, OpenRouter, Ollama, Codex, MCP · prompt design for scoring, classification and structured generation
+**Automation & build:** n8n (self-hosted), Make, Zapier, webhooks, API integrations, Supabase, Bubble.io, Cloudflare, Pages CMS
 **Data & product:** GA4, Hotjar, Tableau, Notion, Jira, A/B testing, SQL (basic), Python (basic)
 **Growth & CRM:** Meta Ads, Google Ads, LinkedIn Ads, SEO, ASO, HubSpot, Salesforce, GoHighLevel, RD Station, Pipedrive
 
