@@ -29,6 +29,7 @@ Head of Marketing & Growth at GGPoker Brazil · Head of Marketing, Growth & Prod
 | 7 | [AI in marketing operations at GGPoker](#7-ai-in-marketing-operations-at-ggpoker) | AI in production inside a 15-person marketing team | Used in production |
 | 8 | [Websites built with Claude Code](#8-websites-built-with-claude-code) | Production sites shipped with an AI coding agent | Live |
 | 9 | [Telegram bots and operational automations](#9-telegram-bots-and-operational-automations) | Open Finance bank sync, bots with buttons, monitoring, alerts | Running |
+| 10 | [Product specs and prototypes](#10-product-specs-and-prototypes) | Travel agency app, marketing team planner, apps and sites built with Lovable | Specs and prototypes |
 
 ---
 
@@ -146,7 +147,9 @@ I build and ship production websites using Claude Code as my coding agent, from 
 - **[lgkservicellc.com](https://lgkservicellc.com):** site for a pool service company in Florida, with service plans, service area, FAQ, a quote request form and a promotion banner the owner can edit himself through Pages CMS, hosted on Cloudflare.
 - **Therapy landing page (in progress):** focused on booking the first session, with SEO built for AI search.
 
-**Stack:** Claude Code · GitHub · Cloudflare · Pages CMS
+Also built with Lovable: a published 18-month growth proposal for Lovable in Brazil, and a bilingual site for an international wealth consultancy.
+
+**Stack:** Claude Code · Lovable · GitHub · Cloudflare · Pages CMS
 
 ---
 
@@ -158,6 +161,16 @@ I build and ship production websites using Claude Code as my coding agent, from 
 - **Failure alerts:** every workflow reports errors to Telegram with the failing step and the likely cause.
 
 **Stack:** n8n · Cloudflare Workers · Cloudflare D1 · Pluggy (Open Finance) · Telegram Bot API and Mini Apps · Travelpayouts API · Gmail
+
+---
+
+## 10. Product specs and prototypes
+
+- **S.A. Roteiro, travel agency app:** product spec for an app that turns a lead into an interactive itinerary, the itinerary into a sale and the sale into an accompanied trip. 41 features in 10 modules (lead capture, CRM, itinerary editor, client experience and more), scored on sales impact, time saved and effort and risk, with 19 P0 features forming the MVP. Key decision: AI only behind the scenes, so the client never reads generated text. The flight price alert bot is part of this project.
+- **Marketing Team Planner:** clickable prototype for Growth S.A. that takes a business's customer goal, context and bottleneck and recommends a marketing team structure, with deliverables, hours, costs and trajectory. Three iterations.
+- **Guardian Angel SOS:** mobile app prototype for one-tap emergency help, sending location and a custom message to emergency contacts by SMS, WhatsApp or email.
+- **The Ring:** relationship app in validation, with a market study, a paywall model and a validation roadmap.
+- **GrowthOS:** PRD for a market-expansion platform for SMBs, with personas, ICE-prioritized epics, architecture and delivery phases.
 
 ---
 
